@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
+// класс для хранения состояния экрана списка фильмов
 data class FilmsUiState(
     val isLoading: Boolean = false,
     val films: List<Film> = emptyList(),
@@ -29,22 +30,45 @@ class FilmsViewModel(private val repo: FilmRepository) : ViewModel() {
     fun loadFilms() {
         _uiState.value = _uiState.value.copy(isLoading = true, error = null)
         viewModelScope.launch {
-            val res = repo.FetchFilms()
-            if (res.isSuccess) {
-                val films = res.getOrThrow().sortedBy { it.localizedName?.lowercase() ?: "" }
-                val genres = films.flatMap { it.genres ?: emptyList() }.distinct().sorted()
+            val result = try {
+                repo.FetchFilms()
+            }
+            catch (e: Exception) {
+                Result.failure(e)
+            }
+
+            if (result.isSuccess) {
+                val films = result.getOrThrow()
+                    .sortedBy { it.localizedName?.lowercase() ?: "" }
+
+                val genres = films
+                    .flatMap { it.genres ?: emptyList() }
+                    .distinct()
+                    .sorted()
+
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     films = films,
                     displayedFilms = films,
                     genres = genres
                 )
-            } else {
-                _uiState.value = _uiState.value.copy(isLoading = false, error = res.exceptionOrNull()?.message ?: "Unknown error")
+            }
+            else {
+                val exception = result.exceptionOrNull()
+                val message = when (exception) {
+                    is java.net.UnknownHostException -> "Ошибка подключения к сети"
+                    is java.net.SocketTimeoutException -> "Превышено время ожидания ответа"
+                    else -> "Не удалось загрузить данные"
+                }
+
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    error = message
+                )
             }
         }
     }
-
+    // функция для обработки килка на жанр
     fun onGenreClicked(genre: String) {
         val currentlySelected = _uiState.value.selectedGenre
         if (currentlySelected == genre) {
