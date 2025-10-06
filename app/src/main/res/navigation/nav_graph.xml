@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:startDestination="@id/filmsListFragment">
+
+    <fragment
+        android:id="@+id/filmsListFragment"
+        android:name="com.example.testfilms.ui.FilmsListFragment"
+        android:label="Фильмы"
+        />
+
+    <fragment
+        android:id="@+id/filmDetailFragment"
+        android:name="com.example.testfilms.ui.FilmDetailFragment"
+        android:label="Подробности"
+        tools:layout="@layout/fragment_film_detail">
+
+        <argument
+            android:name="film"
+            app:nullable="true"
+            app:argType="com.example.testfilms.data.Film" />
+    </fragment>
+</navigation>

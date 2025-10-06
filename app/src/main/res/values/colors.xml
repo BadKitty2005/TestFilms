@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="colorPrimary">#123A6F</color>
+    <color name="colorPrimaryVariant">#0F2E59</color>
+    <color name="colorAccent">#FFB300</color>
+    <color name="background">#FFFFFF</color>
+    <color name="textPrimary">#212121</color>
+    <color name="textSecondary">#757575</color>
+    <color name="snackbar_bg">#000000</color>
+    <color name="snackbar_action">#FFEB3B</color>
 </resources>

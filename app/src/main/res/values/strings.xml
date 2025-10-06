@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">TestFilms</string>
+    <string name="poster">Постер фильма</string>
 </resources>
